@@ -279,5 +279,39 @@ namespace HotelAutomation
             FormRezervasyon frm = new FormRezervasyon();
             frm.ShowDialog();
         }
+
+        private void txtArama_TextChanged(object sender, EventArgs e)
+        {
+            
+       
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(
+                    ConfigurationManager.ConnectionStrings["HotelDB"].ConnectionString))
+                {
+                    conn.Open();
+
+                    using (SqlCommand cmd = new SqlCommand(
+                        "sp_new_search_Table_Customer", conn))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+
+                        cmd.Parameters.Add("@arama", SqlDbType.NVarChar, 100)
+                            .Value = txtArama.Text.Trim();
+
+                        SqlDataAdapter da = new SqlDataAdapter(cmd);
+                        DataTable dt = new DataTable();
+
+                        da.Fill(dt);
+                        dgvMusteriler.DataSource = dt;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Arama hatası: " + ex.Message);
+            }
+        }
     }
-}
+    }
+

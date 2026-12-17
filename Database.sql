@@ -596,3 +596,18 @@ INNER JOIN dbo.Table_RoomType t
     ON t.type_name = v.type_name;
 GO
 
+USE HotelAutomationDB;
+GO
+
+CREATE OR ALTER PROCEDURE sp_new_search_Table_Customer
+    @arama NVARCHAR(100)
+AS
+BEGIN
+    SELECT *
+    FROM Table_Customer
+    WHERE customer_name LIKE N'%' + @arama + N'%'
+       OR customer_surname LIKE N'%' + @arama + N'%'
+       OR customer_tel LIKE N'%' + @arama + N'%'
+       OR customer_mail LIKE N'%' + @arama + N'%';
+END;
+GO

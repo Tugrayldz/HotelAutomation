@@ -45,6 +45,8 @@
             this.dgvMusteriler = new System.Windows.Forms.DataGridView();
             this.btnOdalar = new System.Windows.Forms.Button();
             this.btnRezervasyonlar = new System.Windows.Forms.Button();
+            this.lblArama = new System.Windows.Forms.Label();
+            this.txtArama = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.dgvMusteriler)).BeginInit();
             this.SuspendLayout();
             // 
@@ -210,11 +212,30 @@
             this.btnRezervasyonlar.UseVisualStyleBackColor = true;
             this.btnRezervasyonlar.Click += new System.EventHandler(this.btnRezervasyonlar_Click);
             // 
+            // lblArama
+            // 
+            this.lblArama.AutoSize = true;
+            this.lblArama.Location = new System.Drawing.Point(12, 259);
+            this.lblArama.Name = "lblArama";
+            this.lblArama.Size = new System.Drawing.Size(63, 13);
+            this.lblArama.TabIndex = 17;
+            this.lblArama.Text = "Müşteri Ara:";
+            // 
+            // txtArama
+            // 
+            this.txtArama.Location = new System.Drawing.Point(97, 256);
+            this.txtArama.Name = "txtArama";
+            this.txtArama.Size = new System.Drawing.Size(210, 20);
+            this.txtArama.TabIndex = 18;
+            this.txtArama.TextChanged += new System.EventHandler(this.txtArama_TextChanged);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(984, 611);
+            this.Controls.Add(this.txtArama);
+            this.Controls.Add(this.lblArama);
             this.Controls.Add(this.btnRezervasyonlar);
             this.Controls.Add(this.btnOdalar);
             this.Controls.Add(this.dgvMusteriler);
@@ -260,6 +281,8 @@
         private System.Windows.Forms.DataGridView dgvMusteriler;
         private System.Windows.Forms.Button btnOdalar;
         private System.Windows.Forms.Button btnRezervasyonlar;
+        private System.Windows.Forms.Label lblArama;
+        private System.Windows.Forms.TextBox txtArama;
     }
 }
 
