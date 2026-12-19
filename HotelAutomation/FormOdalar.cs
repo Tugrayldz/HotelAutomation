@@ -277,5 +277,19 @@ namespace HotelAutomation
                 MessageBox.Show("Arama hatası: " + ex.Message);
             }
         }
+
+        private void dgvOdalar_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        {
+            dgvOdalar.Columns["room_id"].HeaderText = "ID";
+            dgvOdalar.Columns["room_number"].HeaderText = "Oda No";
+            dgvOdalar.Columns["type_name"].HeaderText = "Oda Tipi";
+            dgvOdalar.Columns["capacity"].HeaderText = "Kapasite";
+            dgvOdalar.Columns["daily_price"].HeaderText = "Günlük Ücret";
+
+            dgvOdalar.Columns["room_id"].FillWeight = 35;
+            dgvOdalar.Columns["daily_price"].FillWeight = 130;
+
+            dgvOdalar.Columns["daily_price"].DefaultCellStyle.Format = "#,##0.00 'TL'";
+        }
     }
 }
