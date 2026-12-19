@@ -38,6 +38,8 @@
             this.btnGuncelle = new System.Windows.Forms.Button();
             this.btnGuncelleBaslat = new System.Windows.Forms.Button();
             this.dgvOdalar = new System.Windows.Forms.DataGridView();
+            this.lblArama = new System.Windows.Forms.Label();
+            this.txtArama = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.dgvOdalar)).BeginInit();
             this.SuspendLayout();
             // 
@@ -139,11 +141,31 @@
             this.dgvOdalar.Size = new System.Drawing.Size(537, 293);
             this.dgvOdalar.TabIndex = 9;
             // 
+            // lblArama
+            // 
+            this.lblArama.AutoSize = true;
+            this.lblArama.Location = new System.Drawing.Point(627, 27);
+            this.lblArama.Name = "lblArama";
+            this.lblArama.Size = new System.Drawing.Size(49, 13);
+            this.lblArama.TabIndex = 10;
+            this.lblArama.Text = "Oda Ara:";
+            this.lblArama.Click += new System.EventHandler(this.lblArama_Click);
+            // 
+            // txtArama
+            // 
+            this.txtArama.Location = new System.Drawing.Point(682, 24);
+            this.txtArama.Name = "txtArama";
+            this.txtArama.Size = new System.Drawing.Size(250, 20);
+            this.txtArama.TabIndex = 11;
+            this.txtArama.TextChanged += new System.EventHandler(this.txtArama_TextChanged);
+            // 
             // FormOdalar
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(984, 611);
+            this.Controls.Add(this.txtArama);
+            this.Controls.Add(this.lblArama);
             this.Controls.Add(this.dgvOdalar);
             this.Controls.Add(this.btnGuncelleBaslat);
             this.Controls.Add(this.btnGuncelle);
@@ -176,5 +198,7 @@
         private System.Windows.Forms.Button btnGuncelle;
         private System.Windows.Forms.Button btnGuncelleBaslat;
         private System.Windows.Forms.DataGridView dgvOdalar;
+        private System.Windows.Forms.Label lblArama;
+        private System.Windows.Forms.TextBox txtArama;
     }
 }

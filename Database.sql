@@ -611,3 +611,23 @@ BEGIN
        OR customer_mail LIKE N'%' + @arama + N'%';
 END;
 GO
+USE HotelAutomationDB;
+GO
+
+CREATE OR ALTER PROCEDURE sp_new_search_Table_Room
+    @arama NVARCHAR(100)
+AS
+BEGIN
+    SELECT
+        r.room_id,
+        r.room_number,
+        rt.type_name,
+        rt.capacity,
+        rt.daily_price
+    FROM Table_Room r
+    INNER JOIN Table_RoomType rt
+        ON r.type_id = rt.type_id
+    WHERE r.room_number LIKE N'%' + @arama + N'%'
+       OR rt.type_name LIKE N'%' + @arama + N'%';
+END;
+GO
