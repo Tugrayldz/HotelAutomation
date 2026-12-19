@@ -312,6 +312,28 @@ namespace HotelAutomation
                 MessageBox.Show("Arama hatası: " + ex.Message);
             }
         }
+
+        private void txtSoyad_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void dgvMusteriler_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void dgvMusteriler_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        {
+            dgvMusteriler.Columns["customer_id"].HeaderText = "ID";
+            dgvMusteriler.Columns["customer_name"].HeaderText = "Ad";
+            dgvMusteriler.Columns["customer_surname"].HeaderText = "Soyad";
+            dgvMusteriler.Columns["customer_tel"].HeaderText = "Telefon";
+            dgvMusteriler.Columns["customer_mail"].HeaderText = "E-posta";
+
+            dgvMusteriler.Columns["customer_id"].FillWeight = 35;
+            dgvMusteriler.Columns["customer_mail"].FillWeight = 150;
+        }
     }
     }
 
