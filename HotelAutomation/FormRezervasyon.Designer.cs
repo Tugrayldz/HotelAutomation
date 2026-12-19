@@ -47,6 +47,8 @@
             this.btnGuncelleBaslat = new System.Windows.Forms.Button();
             this.btnHesapla = new System.Windows.Forms.Button();
             this.dgvRezervasyonlar = new System.Windows.Forms.DataGridView();
+            this.lblArama = new System.Windows.Forms.Label();
+            this.txtArama = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.dgvRezervasyonlar)).BeginInit();
             this.SuspendLayout();
             // 
@@ -77,7 +79,6 @@
             this.lblMusteri.Size = new System.Drawing.Size(100, 25);
             this.lblMusteri.TabIndex = 2;
             this.lblMusteri.Text = "Müşteri";
-           
             // 
             // lblOda
             // 
@@ -233,11 +234,31 @@
             this.dgvRezervasyonlar.Size = new System.Drawing.Size(924, 279);
             this.dgvRezervasyonlar.TabIndex = 18;
             // 
+            // lblArama
+            // 
+            this.lblArama.AutoSize = true;
+            this.lblArama.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lblArama.Location = new System.Drawing.Point(513, 276);
+            this.lblArama.Name = "lblArama";
+            this.lblArama.Size = new System.Drawing.Size(134, 20);
+            this.lblArama.TabIndex = 19;
+            this.lblArama.Text = "Rezervasyon Ara:";
+            // 
+            // txtArama
+            // 
+            this.txtArama.Location = new System.Drawing.Point(653, 278);
+            this.txtArama.Name = "txtArama";
+            this.txtArama.Size = new System.Drawing.Size(250, 20);
+            this.txtArama.TabIndex = 20;
+            this.txtArama.TextChanged += new System.EventHandler(this.txtArama_TextChanged);
+            // 
             // FormRezervasyon
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(984, 611);
+            this.Controls.Add(this.txtArama);
+            this.Controls.Add(this.lblArama);
             this.Controls.Add(this.dgvRezervasyonlar);
             this.Controls.Add(this.btnHesapla);
             this.Controls.Add(this.btnGuncelleBaslat);
@@ -288,5 +309,7 @@
         private System.Windows.Forms.Button btnGuncelleBaslat;
         private System.Windows.Forms.Button btnHesapla;
         private System.Windows.Forms.DataGridView dgvRezervasyonlar;
+        private System.Windows.Forms.Label lblArama;
+        private System.Windows.Forms.TextBox txtArama;
     }
 }

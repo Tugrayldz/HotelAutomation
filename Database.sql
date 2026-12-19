@@ -631,3 +631,32 @@ BEGIN
        OR rt.type_name LIKE N'%' + @arama + N'%';
 END;
 GO
+USE HotelAutomationDB;
+GO
+
+CREATE OR ALTER PROCEDURE sp_new_search_Table_Reservation
+    @arama NVARCHAR(100)
+AS
+BEGIN
+    SELECT
+        r.reservation_id,
+        r.customer_id,
+        r.room_id,
+        c.customer_name,
+        c.customer_surname,
+        o.room_number,
+        r.check_in,
+        r.check_out,
+        r.total_price,
+        r.status
+    FROM Table_Reservation r
+    INNER JOIN Table_Customer c
+        ON r.customer_id = c.customer_id
+    INNER JOIN Table_Room o
+        ON r.room_id = o.room_id
+    WHERE c.customer_name LIKE N'%' + @arama + N'%'
+       OR c.customer_surname LIKE N'%' + @arama + N'%'
+       OR o.room_number LIKE N'%' + @arama + N'%'
+       OR r.status LIKE N'%' + @arama + N'%';
+END;
+GO
