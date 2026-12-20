@@ -23,9 +23,12 @@ namespace HotelAutomation
             InitializeComponent();
 
             cmbDurum.Items.Clear();
-            cmbDurum.Items.Add("Active");
+            cmbDurum.Items.Add("Aktif");
+            cmbDurum.Items.Add("İptal Edildi");
+            cmbDurum.Items.Add("Tamamlandı");
             cmbDurum.SelectedIndex = 0;
-            cmbDurum.Enabled = false;
+            cmbDurum.Enabled = true;
+            cmbDurum.DropDownStyle = ComboBoxStyle.DropDownList;
 
             dtpGiris.Value = DateTime.Today;
             dtpCikis.Value = DateTime.Today.AddDays(1);
@@ -138,6 +141,11 @@ namespace HotelAutomation
 
         private void btnEkle_Click(object sender, EventArgs e)
         {
+            if (cmbDurum.Text != "Aktif")
+            {
+                MessageBox.Show("Yeni rezervasyonun durumu Aktif olmalıdır!");
+                return;
+            }
             if (cmbMusteri.SelectedValue == null ||
     cmbOda.SelectedValue == null)
             {
@@ -282,7 +290,18 @@ namespace HotelAutomation
 
                         cmd.Parameters.Add("@check_out", SqlDbType.Date)
                             .Value = dtpCikis.Value.Date;
+                        string durum = "Active";
 
+                        if (cmbDurum.Text == "İptal Edildi")
+                        {
+                            durum = "Cancelled";
+                        }
+                        else if (cmbDurum.Text == "Tamamlandı")
+                        {
+                            durum = "Completed";
+                        }
+
+                        cmd.Parameters.AddWithValue("@status", durum);
                         cmd.ExecuteNonQuery();
                     }
                 }
@@ -328,7 +347,20 @@ namespace HotelAutomation
 
             txtToplamUcret.Text = Convert.ToDecimal(
                 satir.Cells["total_price"].Value).ToString("F2");
+            string durum = satir.Cells["status"].Value.ToString();
 
+            if (durum == "Active")
+            {
+                cmbDurum.SelectedItem = "Aktif";
+            }
+            else if (durum == "Cancelled")
+            {
+                cmbDurum.SelectedItem = "İptal Edildi";
+            }
+            else if (durum == "Completed")
+            {
+                cmbDurum.SelectedItem = "Tamamlandı";
+            }
             MessageBox.Show("Güncelleme başlatıldı.");
         }
 
@@ -385,6 +417,31 @@ namespace HotelAutomation
             dgvRezervasyonlar.Columns["check_in"].DefaultCellStyle.Format = "dd.MM.yyyy";
             dgvRezervasyonlar.Columns["check_out"].DefaultCellStyle.Format = "dd.MM.yyyy";
             dgvRezervasyonlar.Columns["total_price"].DefaultCellStyle.Format = "#,##0.00 'TL'";
+        }
+
+        private void dgvRezervasyonlar_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex >= 0 && e.ColumnIndex >= 0 &&
+    dgvRezervasyonlar.Columns[e.ColumnIndex].Name == "status"
+    && e.Value != null)
+            {
+                switch (e.Value.ToString())
+                {
+                    case "Active":
+                        e.Value = "Aktif";
+                        break;
+
+                    case "Cancelled":
+                        e.Value = "İptal Edildi";
+                        break;
+
+                    case "Completed":
+                        e.Value = "Tamamlandı";
+                        break;
+                }
+
+                e.FormattingApplied = true;
+            }
         }
     }
 }

@@ -660,3 +660,80 @@ BEGIN
        OR r.status LIKE N'%' + @arama + N'%';
 END;
 GO
+USE HotelAutomationDB;
+GO
+
+ALTER PROCEDURE sp_new_update_Table_Reservation
+    @reservation_id INT,
+    @customer_id INT,
+    @room_id INT,
+    @check_in DATE,
+    @check_out DATE,
+    @status NVARCHAR(20) = 'Active'
+AS
+BEGIN
+    SET XACT_ABORT ON;
+
+    BEGIN TRANSACTION;
+
+    IF @status IS NULL OR
+       @status NOT IN ('Active', 'Cancelled', 'Completed')
+    BEGIN
+        ROLLBACK TRANSACTION;
+        THROW 50005, N'Geçersiz rezervasyon durumu!', 1;
+    END;
+
+    IF @check_out <= @check_in
+    BEGIN
+        ROLLBACK TRANSACTION;
+        THROW 50001, N'Tarih hatalı!', 1;
+    END;
+
+    DECLARE @daily_price DECIMAL(10,2);
+
+    SELECT @daily_price = t.daily_price
+    FROM Table_Room r WITH (UPDLOCK, HOLDLOCK)
+    INNER JOIN Table_RoomType t
+        ON r.type_id = t.type_id
+    WHERE r.room_id = @room_id;
+
+    IF @daily_price IS NULL
+    BEGIN
+        ROLLBACK TRANSACTION;
+        THROW 50002, N'Oda bulunamadı!', 1;
+    END;
+
+    IF @status = 'Active' AND EXISTS
+    (
+        SELECT 1 FROM Table_Reservation
+        WHERE room_id = @room_id
+        AND reservation_id != @reservation_id
+        AND status = 'Active'
+        AND check_in < @check_out
+        AND check_out > @check_in
+    )
+    BEGIN
+        ROLLBACK TRANSACTION;
+        THROW 50003, N'Oda bu tarihlerde dolu!', 1;
+    END;
+
+    UPDATE Table_Reservation
+    SET customer_id = @customer_id,
+        room_id = @room_id,
+        check_in = @check_in,
+        check_out = @check_out,
+        total_price =
+            DATEDIFF(DAY, @check_in, @check_out)
+            * @daily_price,
+        status = @status
+    WHERE reservation_id = @reservation_id;
+
+    IF @@ROWCOUNT = 0
+    BEGIN
+        ROLLBACK TRANSACTION;
+        THROW 50004, N'Rezervasyon bulunamadı!', 1;
+    END;
+
+    COMMIT TRANSACTION;
+END;
+GO

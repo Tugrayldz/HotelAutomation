@@ -307,6 +307,7 @@
             this.dgvRezervasyonlar.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvRezervasyonlar.Size = new System.Drawing.Size(675, 410);
             this.dgvRezervasyonlar.TabIndex = 18;
+            this.dgvRezervasyonlar.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dgvRezervasyonlar_CellFormatting);
             this.dgvRezervasyonlar.DataBindingComplete += new System.Windows.Forms.DataGridViewBindingCompleteEventHandler(this.dgvRezervasyonlar_DataBindingComplete);
             // 
             // lblArama
