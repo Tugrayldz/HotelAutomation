@@ -1,4 +1,4 @@
-\# Otel Rezervasyon Otomasyonu
+\# Yıldız Butik Otel - Otel Rezervasyon Otomasyonu
 
 
 
@@ -6,7 +6,11 @@
 
 
 
-Bu proje, otellerde müşteri, oda ve rezervasyon işlemlerinin dijital ortamda yönetilmesini sağlamak amacıyla geliştirilmiştir.
+Bu proje, otellerde müşteri, oda ve rezervasyon
+
+işlemlerinin dijital ortamda yönetilmesini sağlamak
+
+amacıyla geliştirilmiştir.
 
 
 
@@ -42,21 +46,37 @@ Bu proje, otellerde müşteri, oda ve rezervasyon işlemlerinin dijital ortamda 
 
 \- Oda ekleme, silme, güncelleme ve listeleme
 
-\- Rezervasyon oluşturma, silme, güncelleme ve listeleme
+\- Rezervasyon ekleme, silme, güncelleme ve listeleme
+
+\- Müşteri, oda ve rezervasyon arama
 
 \- Otomatik konaklama ücreti hesaplama
 
-\- Çakışan aktif rezervasyonların kontrolü
+\- Çakışan rezervasyonların kontrolü
 
-\- Oda tipi ve kapasite yönetimi
+\- Tarihe göre müsait oda sorgulama
+
+\- Rezervasyon durumunu değiştirme
+
+\- Türkçe rezervasyon durumları
+
+\- Telefon ve e-posta format kontrolü
+
+\- Oda tipi, kapasite ve fiyat bilgileri
 
 \- Ana menü üzerinden modüller arasında geçiş
 
-\- Veritabanı hata kontrolleri
+\- Hatalı veri girişlerinin kontrolü
+
+\- Otel konseptine uygun kullanıcı arayüzü
 
 
 
 \## Veritabanı Yapısı
+
+
+
+Projede 5 tablo ve 18 Stored Procedure bulunmaktadır.
 
 
 
@@ -66,7 +86,7 @@ Bu proje, otellerde müşteri, oda ve rezervasyon işlemlerinin dijital ortamda 
 
 | Table\_Customer | Müşteri bilgileri |
 
-| Table\_RoomType | Oda tipleri, kapasiteleri ve fiyatları |
+| Table\_RoomType | Oda tipi, kapasite ve fiyat bilgileri |
 
 | Table\_Room | Oda bilgileri |
 
@@ -76,7 +96,33 @@ Bu proje, otellerde müşteri, oda ve rezervasyon işlemlerinin dijital ortamda 
 
 
 
-Tablolar arasında Primary Key ve Foreign Key ilişkileri bulunmaktadır.
+Tablolar arasında Primary Key ve Foreign Key
+
+ilişkileri bulunmaktadır.
+
+
+
+\## Tablo İlişkileri
+
+
+
+\- Table\_Customer ile Table\_Reservation arasında
+
+&#x20; bire çok ilişki bulunmaktadır.
+
+\- Table\_Room ile Table\_Reservation arasında
+
+&#x20; bire çok ilişki bulunmaktadır.
+
+\- Table\_RoomType ile Table\_Room arasında
+
+&#x20; bire çok ilişki bulunmaktadır.
+
+
+
+İlişkili tablolardaki bilgiler INNER JOIN
+
+kullanılarak birleştirilmektedir.
 
 
 
@@ -84,7 +130,9 @@ Tablolar arasında Primary Key ve Foreign Key ilişkileri bulunmaktadır.
 
 
 
-Projede dört temel veritabanı işlemi Stored Procedure kullanılarak gerçekleştirilmektedir.
+Temel veritabanı işlemleri Stored Procedure
+
+kullanılarak gerçekleştirilmektedir.
 
 
 
@@ -98,6 +146,40 @@ Projede dört temel veritabanı işlemi Stored Procedure kullanılarak gerçekle
 
 
 
+\## Rezervasyon Yönetimi
+
+
+
+Rezervasyon ücreti, konaklama süresi ile odanın
+
+günlük fiyatı çarpılarak hesaplanmaktadır.
+
+
+
+Rezervasyonlar üç farklı durumda tutulmaktadır:
+
+
+
+\- Aktif
+
+\- İptal Edildi
+
+\- Tamamlandı
+
+
+
+Aynı oda için çakışan aktif rezervasyonların
+
+oluşturulması engellenmektedir.
+
+
+
+Seçilen giriş ve çıkış tarihlerine göre müsait
+
+odalar sorgulanabilmektedir.
+
+
+
 \## Kurulum
 
 
@@ -106,13 +188,21 @@ Projede dört temel veritabanı işlemi Stored Procedure kullanılarak gerçekle
 
 2\. SQL Server Management Studio uygulamasını açın.
 
-3\. Database.sql dosyasını açarak yeni bir kurulum için çalıştırın.
+3\. Database.sql dosyasını yeni kurulum için çalıştırın.
 
 4\. HotelAutomation.slnx dosyasını Visual Studio ile açın.
 
-5\. App.config içerisindeki bağlantı ayarlarını kendi SQL Server sunucunuza göre düzenleyin.
+5\. App.config içerisindeki bağlantı ayarlarını
+
+&#x20;  kendi SQL Server sunucunuza göre düzenleyin.
 
 6\. Projeyi derleyin ve çalıştırın.
+
+
+
+Database.sql dosyası ilk kurulum içindir.
+
+Her program açılışında tekrar çalıştırılması gerekmez.
 
 
 
@@ -126,7 +216,41 @@ Projede dört temel veritabanı işlemi Stored Procedure kullanılarak gerçekle
 
 
 
-Bu hesap yalnızca eğitim ve test amacıyla oluşturulmuştur.
+Bu hesap eğitim ve test amacıyla oluşturulmuştur.
+
+
+
+\## Testler
+
+
+
+\- Kullanıcı giriş testi
+
+\- Müşteri işlemleri testi
+
+\- Oda işlemleri testi
+
+\- Rezervasyon işlemleri testi
+
+\- Arama işlemleri testi
+
+\- Hatalı veri girişi testi
+
+\- Rezervasyon çakışma testi
+
+\- Ücret hesaplama testi
+
+\- Müsait oda sorgulama testi
+
+\- Rezervasyon durum güncelleme testi
+
+\- Sıfırdan veritabanı kurulum testi
+
+
+
+Veritabanı kurulum dosyası SQL Server 2025
+
+üzerinde başarıyla test edilmiştir.
 
 
 
@@ -134,7 +258,13 @@ Bu hesap yalnızca eğitim ve test amacıyla oluşturulmuştur.
 
 
 
-Proje Git ile sürüm kontrolüne alınmıştır. İlk geliştirme aşamaları sonradan modül bazlı commitler halinde kaydedilmiş, sonraki düzenlemeler ayrı commitlerle takip edilmiştir.
+Proje Git ile sürüm kontrolüne alınmıştır.
+
+İlk geliştirme aşamaları sonradan modül bazlı
+
+commitler halinde kaydedilmiş, sonraki geliştirmeler
+
+ayrı commitlerle takip edilmiştir.
 
 
 
@@ -142,11 +272,11 @@ Proje Git ile sürüm kontrolüne alınmıştır. İlk geliştirme aşamaları s
 
 
 
-\- Rezervasyon durumunu değiştirme özelliği henüz eklenmemiştir.
+Demo kullanıcı giriş sistemi gerçek ortamda
 
-\- Demo giriş sistemi gerçek ortamda kullanım için ek güvenlik geliştirmeleri gerektirmektedir.
+kullanım için ek güvenlik geliştirmeleri
 
-\- Veritabanı kurulum dosyası SQL Server 2025 üzerinde test edilmiştir.
+gerektirmektedir.
 
 
 
@@ -154,5 +284,9 @@ Proje Git ile sürüm kontrolüne alınmıştır. İlk geliştirme aşamaları s
 
 
 
-Bu proje Yönetim Bilişim Sistemleri bölümü Veritabanı Yönetim Sistemleri dersi kapsamında eğitim amacıyla geliştirilmiştir.
+Bu proje Yönetim Bilişim Sistemleri bölümü
+
+Veritabanı Yönetim Sistemleri dersi kapsamında
+
+eğitim amacıyla geliştirilmiştir.
 
