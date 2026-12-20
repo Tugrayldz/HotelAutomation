@@ -362,5 +362,29 @@ namespace HotelAutomation
                 MessageBox.Show("Arama hatası: " + ex.Message);
             }
         }
+
+        private void dgvRezervasyonlar_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        {
+            dgvRezervasyonlar.Columns["reservation_id"].HeaderText = "ID";
+            dgvRezervasyonlar.Columns["customer_name"].HeaderText = "Ad";
+            dgvRezervasyonlar.Columns["customer_surname"].HeaderText = "Soyad";
+            dgvRezervasyonlar.Columns["room_number"].HeaderText = "Oda No";
+            dgvRezervasyonlar.Columns["check_in"].HeaderText = "Giriş";
+            dgvRezervasyonlar.Columns["check_out"].HeaderText = "Çıkış";
+            dgvRezervasyonlar.Columns["total_price"].HeaderText = "Ücret";
+            dgvRezervasyonlar.Columns["status"].HeaderText = "Durum";
+
+            dgvRezervasyonlar.Columns["customer_id"].Visible = false;
+            dgvRezervasyonlar.Columns["room_id"].Visible = false;
+
+            dgvRezervasyonlar.Columns["reservation_id"].FillWeight = 40;
+            dgvRezervasyonlar.Columns["room_number"].FillWeight = 85;
+            
+            dgvRezervasyonlar.Columns["status"].FillWeight = 75;
+
+            dgvRezervasyonlar.Columns["check_in"].DefaultCellStyle.Format = "dd.MM.yyyy";
+            dgvRezervasyonlar.Columns["check_out"].DefaultCellStyle.Format = "dd.MM.yyyy";
+            dgvRezervasyonlar.Columns["total_price"].DefaultCellStyle.Format = "#,##0.00 'TL'";
+        }
     }
 }
