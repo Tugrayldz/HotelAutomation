@@ -737,3 +737,39 @@ BEGIN
     COMMIT TRANSACTION;
 END;
 GO
+USE HotelAutomationDB;
+GO
+
+CREATE OR ALTER PROCEDURE sp_new_available_Table_Room
+    @check_in DATE,
+    @check_out DATE
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF @check_out <= @check_in
+    BEGIN
+        THROW 50001, N'Tarih hatalı!', 1;
+    END;
+
+    SELECT
+        r.room_id,
+        r.room_number,
+        t.type_name,
+        t.capacity,
+        t.daily_price
+    FROM Table_Room r
+    INNER JOIN Table_RoomType t
+        ON r.type_id = t.type_id
+    WHERE NOT EXISTS
+    (
+        SELECT 1
+        FROM Table_Reservation res
+        WHERE res.room_id = r.room_id
+        AND res.status = 'Active'
+        AND res.check_in < @check_out
+        AND res.check_out > @check_in
+    )
+    ORDER BY r.room_number;
+END;
+GO

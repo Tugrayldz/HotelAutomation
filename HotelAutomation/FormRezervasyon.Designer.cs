@@ -28,9 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             this.cmbMusteri = new System.Windows.Forms.ComboBox();
             this.cmbOda = new System.Windows.Forms.ComboBox();
             this.lblMusteri = new System.Windows.Forms.Label();
@@ -55,6 +55,7 @@
             this.pnlBaslik = new System.Windows.Forms.Panel();
             this.lblSayfaBaslik = new System.Windows.Forms.Label();
             this.lblMarka = new System.Windows.Forms.Label();
+            this.btnMusaitOdalar = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvRezervasyonlar)).BeginInit();
             this.pnlBaslik.SuspendLayout();
             this.SuspendLayout();
@@ -272,30 +273,30 @@
             // 
             this.dgvRezervasyonlar.AllowUserToAddRows = false;
             this.dgvRezervasyonlar.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(229)))), ((int)(((byte)(215)))));
-            this.dgvRezervasyonlar.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(229)))), ((int)(((byte)(215)))));
+            this.dgvRezervasyonlar.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
             this.dgvRezervasyonlar.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvRezervasyonlar.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(246)))), ((int)(((byte)(240)))));
             this.dgvRezervasyonlar.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dgvRezervasyonlar.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(57)))), ((int)(((byte)(47)))));
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(238)))), ((int)(((byte)(229)))));
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(57)))), ((int)(((byte)(47)))));
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(238)))), ((int)(((byte)(229)))));
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvRezervasyonlar.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(57)))), ((int)(((byte)(47)))));
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(238)))), ((int)(((byte)(229)))));
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(57)))), ((int)(((byte)(47)))));
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(238)))), ((int)(((byte)(229)))));
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvRezervasyonlar.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             this.dgvRezervasyonlar.ColumnHeadersHeight = 40;
             this.dgvRezervasyonlar.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(246)))), ((int)(((byte)(240)))));
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(57)))), ((int)(((byte)(47)))));
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(57)))), ((int)(((byte)(47)))));
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(238)))), ((int)(((byte)(229)))));
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvRezervasyonlar.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(246)))), ((int)(((byte)(240)))));
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            dataGridViewCellStyle6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(57)))), ((int)(((byte)(47)))));
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(57)))), ((int)(((byte)(47)))));
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(238)))), ((int)(((byte)(229)))));
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvRezervasyonlar.DefaultCellStyle = dataGridViewCellStyle6;
             this.dgvRezervasyonlar.EnableHeadersVisualStyles = false;
             this.dgvRezervasyonlar.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(195)))), ((int)(((byte)(201)))), ((int)(((byte)(181)))));
             this.dgvRezervasyonlar.Location = new System.Drawing.Point(370, 165);
@@ -305,7 +306,7 @@
             this.dgvRezervasyonlar.RowHeadersVisible = false;
             this.dgvRezervasyonlar.RowTemplate.Height = 35;
             this.dgvRezervasyonlar.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvRezervasyonlar.Size = new System.Drawing.Size(675, 410);
+            this.dgvRezervasyonlar.Size = new System.Drawing.Size(675, 388);
             this.dgvRezervasyonlar.TabIndex = 18;
             this.dgvRezervasyonlar.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dgvRezervasyonlar_CellFormatting);
             this.dgvRezervasyonlar.DataBindingComplete += new System.Windows.Forms.DataGridViewBindingCompleteEventHandler(this.dgvRezervasyonlar_DataBindingComplete);
@@ -364,11 +365,27 @@
             this.lblMarka.TabIndex = 21;
             this.lblMarka.Text = "✦ YILDIZ";
             // 
+            // btnMusaitOdalar
+            // 
+            this.btnMusaitOdalar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(57)))), ((int)(((byte)(47)))));
+            this.btnMusaitOdalar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnMusaitOdalar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMusaitOdalar.Font = new System.Drawing.Font("Georgia", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnMusaitOdalar.ForeColor = System.Drawing.Color.White;
+            this.btnMusaitOdalar.Location = new System.Drawing.Point(805, 559);
+            this.btnMusaitOdalar.Name = "btnMusaitOdalar";
+            this.btnMusaitOdalar.Size = new System.Drawing.Size(240, 35);
+            this.btnMusaitOdalar.TabIndex = 22;
+            this.btnMusaitOdalar.Text = "Müsait Odaları Göster";
+            this.btnMusaitOdalar.UseVisualStyleBackColor = false;
+            this.btnMusaitOdalar.Click += new System.EventHandler(this.btnMusaitOdalar_Click);
+            // 
             // FormRezervasyon
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(238)))), ((int)(((byte)(229)))));
             this.ClientSize = new System.Drawing.Size(1084, 711);
+            this.Controls.Add(this.btnMusaitOdalar);
             this.Controls.Add(this.pnlBaslik);
             this.Controls.Add(this.txtArama);
             this.Controls.Add(this.lblArama);
@@ -431,5 +448,6 @@
         private System.Windows.Forms.Panel pnlBaslik;
         private System.Windows.Forms.Label lblSayfaBaslik;
         private System.Windows.Forms.Label lblMarka;
+        private System.Windows.Forms.Button btnMusaitOdalar;
     }
 }

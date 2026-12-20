@@ -443,5 +443,61 @@ namespace HotelAutomation
                 e.FormattingApplied = true;
             }
         }
+
+        private void btnMusaitOdalar_Click(object sender, EventArgs e)
+        {
+            if (dtpCikis.Value.Date <= dtpGiris.Value.Date)
+            {
+                MessageBox.Show("Çıkış tarihi hatalı!");
+                return;
+            }
+
+            try
+            {
+                using (SqlConnection con = new SqlConnection(baglanti))
+                {
+                    con.Open();
+
+                    using (SqlCommand cmd = new SqlCommand(
+                        "sp_new_available_Table_Room", con))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+
+                        cmd.Parameters.Add("@check_in", SqlDbType.Date)
+                            .Value = dtpGiris.Value.Date;
+
+                        cmd.Parameters.Add("@check_out", SqlDbType.Date)
+                            .Value = dtpCikis.Value.Date;
+
+                        SqlDataAdapter da = new SqlDataAdapter(cmd);
+                        DataTable dt = new DataTable();
+                        da.Fill(dt);
+
+                        string sonuc = "";
+
+                        foreach (DataRow satir in dt.Rows)
+                        {
+                            sonuc += satir["room_number"].ToString()
+                                + " - " + satir["type_name"].ToString()
+                                + "\n";
+                        }
+
+                        if (dt.Rows.Count == 0)
+                        {
+                            MessageBox.Show("Müsait oda bulunamadı.");
+                        }
+                        else
+                        {
+                            MessageBox.Show(sonuc,
+                                "Müsait Odalar");
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
     }
 }
