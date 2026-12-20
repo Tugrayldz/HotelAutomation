@@ -63,7 +63,21 @@ namespace HotelAutomation
                 MessageBox.Show("Ad ve soyad boş bırakılamaz!");
                 return;
             }
+            if (!string.IsNullOrWhiteSpace(txtTelefon.Text) &&
+    !System.Text.RegularExpressions.Regex.IsMatch(
+        txtTelefon.Text.Trim(), @"^[0-9]{10,11}$"))
+            {
+                MessageBox.Show("Telefon numarası 10 veya 11 rakam olmalıdır!");
+                return;
+            }
 
+            if (!string.IsNullOrWhiteSpace(txtMail.Text) &&
+                !System.Text.RegularExpressions.Regex.IsMatch(
+                    txtMail.Text.Trim(), @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
+            {
+                MessageBox.Show("Geçerli bir e-posta adresi giriniz!");
+                return;
+            }
             try
             {
                 string connectionString =
@@ -225,7 +239,21 @@ namespace HotelAutomation
                 MessageBox.Show("Ad ve soyad boş bırakılamaz!");
                 return;
             }
+            if (!string.IsNullOrWhiteSpace(txtTelefon.Text) &&
+    !System.Text.RegularExpressions.Regex.IsMatch(
+        txtTelefon.Text.Trim(), @"^[0-9]{10,11}$"))
+            {
+                MessageBox.Show("Telefon numarası 10 veya 11 rakam olmalıdır!");
+                return;
+            }
 
+            if (!string.IsNullOrWhiteSpace(txtMail.Text) &&
+                !System.Text.RegularExpressions.Regex.IsMatch(
+                    txtMail.Text.Trim(), @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
+            {
+                MessageBox.Show("Geçerli bir e-posta adresi giriniz!");
+                return;
+            }
             try
             {
                 string connectionString =
