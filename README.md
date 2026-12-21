@@ -290,3 +290,36 @@ Veritabanı Yönetim Sistemleri dersi kapsamında
 
 eğitim amacıyla geliştirilmiştir.
 
+## Index ve Trigger İşlemleri
+
+Veritabanı sorgularını desteklemek ve veri bütünlüğünü korumak amacıyla index ve trigger yapıları eklenmiştir.
+
+### Indexler
+
+- IX_Customer_Name: Müşteri adı ve soyadı sorguları.
+- IX_Room_Number: Oda numarası sorguları.
+- IX_Reservation_Room_Date: Rezervasyon tarihi ve oda çakışma sorguları.
+
+### Triggerlar
+
+- trg_Customer_Operations: Müşteri ekleme, güncelleme ve silme işlemlerinde bilgilendirme.
+- trg_Room_Operations: Oda ekleme, güncelleme ve silme işlemlerinde bilgilendirme.
+- trg_Reservation_Operations: Rezervasyon ekleme, güncelleme ve silme işlemlerinde bilgilendirme.
+- trg_Customer_InsteadOfDelete: Rezervasyonu bulunan müşterilerin silinmesini engelleme.
+
+### Yapılan Testler
+
+- [x] Üç indexin oluşturulması.
+- [x] Dört triggerın oluşturulması ve etkinlik kontrolü.
+- [x] Müşteri ekleme, güncelleme ve silme trigger testleri.
+- [x] Oda güncelleme trigger testi.
+- [x] Rezervasyon güncelleme trigger testi.
+- [x] Rezervasyonu bulunan müşterinin silinmesinin engellenmesi.
+
+### Güncel Veritabanı Yapısı
+
+- 5 tablo
+- 18 Stored Procedure
+- 3 ek Nonclustered Index
+- 3 AFTER Trigger
+- 1 INSTEAD OF DELETE Trigger

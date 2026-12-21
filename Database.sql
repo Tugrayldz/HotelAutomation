@@ -773,3 +773,123 @@ BEGIN
     ORDER BY r.room_number;
 END;
 GO
+USE HotelAutomationDB;
+GO
+
+-- INDEX OLUSTURMA
+
+IF NOT EXISTS (
+    SELECT 1 FROM sys.indexes
+    WHERE name = 'IX_Customer_Name'
+    AND object_id = OBJECT_ID('dbo.Table_Customer')
+)
+CREATE NONCLUSTERED INDEX IX_Customer_Name
+ON dbo.Table_Customer(customer_name, customer_surname);
+GO
+
+IF NOT EXISTS (
+    SELECT 1 FROM sys.indexes
+    WHERE name = 'IX_Room_Number'
+    AND object_id = OBJECT_ID('dbo.Table_Room')
+)
+CREATE NONCLUSTERED INDEX IX_Room_Number
+ON dbo.Table_Room(room_number);
+GO
+
+IF NOT EXISTS (
+    SELECT 1 FROM sys.indexes
+    WHERE name = 'IX_Reservation_Room_Date'
+    AND object_id = OBJECT_ID('dbo.Table_Reservation')
+)
+CREATE NONCLUSTERED INDEX IX_Reservation_Room_Date
+ON dbo.Table_Reservation(room_id, status, check_in, check_out);
+GO
+
+
+-- CUSTOMER AFTER TRIGGER
+
+CREATE OR ALTER TRIGGER trg_Customer_Operations
+ON dbo.Table_Customer
+AFTER INSERT, UPDATE, DELETE
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF EXISTS (SELECT 1 FROM inserted)
+       AND EXISTS (SELECT 1 FROM deleted)
+        PRINT N'Müşteri güncellendi.';
+    ELSE IF EXISTS (SELECT 1 FROM inserted)
+        PRINT N'Müşteri eklendi.';
+    ELSE IF EXISTS (SELECT 1 FROM deleted)
+        PRINT N'Müşteri silindi.';
+END;
+GO
+
+
+-- ROOM AFTER TRIGGER
+
+CREATE OR ALTER TRIGGER trg_Room_Operations
+ON dbo.Table_Room
+AFTER INSERT, UPDATE, DELETE
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF EXISTS (SELECT 1 FROM inserted)
+       AND EXISTS (SELECT 1 FROM deleted)
+        PRINT N'Oda güncellendi.';
+    ELSE IF EXISTS (SELECT 1 FROM inserted)
+        PRINT N'Oda eklendi.';
+    ELSE IF EXISTS (SELECT 1 FROM deleted)
+        PRINT N'Oda silindi.';
+END;
+GO
+
+
+-- RESERVATION AFTER TRIGGER
+
+CREATE OR ALTER TRIGGER trg_Reservation_Operations
+ON dbo.Table_Reservation
+AFTER INSERT, UPDATE, DELETE
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF EXISTS (SELECT 1 FROM inserted)
+       AND EXISTS (SELECT 1 FROM deleted)
+        PRINT N'Rezervasyon güncellendi.';
+    ELSE IF EXISTS (SELECT 1 FROM inserted)
+        PRINT N'Rezervasyon eklendi.';
+    ELSE IF EXISTS (SELECT 1 FROM deleted)
+        PRINT N'Rezervasyon silindi.';
+END;
+GO
+
+
+-- CUSTOMER INSTEAD OF DELETE TRIGGER
+
+CREATE OR ALTER TRIGGER trg_Customer_InsteadOfDelete
+ON dbo.Table_Customer
+INSTEAD OF DELETE
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF EXISTS
+    (
+        SELECT 1
+        FROM deleted d
+        INNER JOIN dbo.Table_Reservation r
+            ON d.customer_id = r.customer_id
+    )
+    BEGIN
+        THROW 50010, N'Rezervasyonu bulunan müşteri silinemez!', 1;
+    END;
+
+    DELETE FROM dbo.Table_Customer
+    WHERE customer_id IN
+    (
+        SELECT customer_id FROM deleted
+    );
+END;
+GO
